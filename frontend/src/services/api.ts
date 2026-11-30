@@ -1,14 +1,27 @@
-import type { GeocodeResponse, ApiError, CameraFeedResponse, CameraFeed } from '../types'
+import type { GeocodeResponse, ApiError, CameraFeedResponse, CameraFeed, TokenPayload } from '../types'
 
 const API_BASE = '/api'
 
-class ApiClient {
+let authToken: string | null = null
+
+export function setAuthToken(token: string | null) {
+  authToken = token
+}
+
+export interface ApiClient {
   private async request<T>(endpoint: string, options?: RequestInit): Promise<T> {
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    }
+
+    // Include auth token if available
+    if (authToken) {
+      headers['Authorization'] = `Bearer ${authToken}`
+    }
+
     const response = await fetch(`${API_BASE}${endpoint}`, {
-      headers: {
-        'Content-Type': 'application/json',
-        ...options?.headers,
-      },
+      headers,
       ...options,
     })
 
