@@ -150,3 +150,21 @@ async def openid_configuration():
         "jwks_uri": KEYCLOAK_URL + "/realms/" + KEYCLOAK_REALM + "/protocol/openid-connect/certs",
         "registration_endpoint": KEYCLOAK_URL + "/realms/" + KEYCLOAK_REALM + "/protocol/openid-connect/auth",
     }
+
+# ---- Serve Keycloak realm configuration ----
+@router.get("/realm", include_in_schema=False)
+async def serve_realm_configuration():
+    """Serve the Keycloak realm export configuration file."""
+    from fastapi.responses import FileResponse
+    from pathlib import Path
+    
+    # keycloak realm-export.json is at the repository root
+    # From app/api/oidc.py: parent.parent.parent.parent = repo root
+    repo_root = Path(__file__).parent.parent.parent.parent
+    realm_path = repo_root / "keycloak" / "realm-export.json"
+    if realm_path.exists():
+        return FileResponse(path=realm_path, media_type="application/json")
+    raise HTTPException(
+        status_code=status.HTTP_404_NOT_FOUND,
+        detail="Keycloak realm configuration not found",
+    )
