@@ -11,11 +11,9 @@ def app():
 
 
 @pytest.fixture
-async def client(app):
-    from httpx import ASGITransport, AsyncClient
-    transport = ASGITransport(app=app)
-    async with AsyncClient(transport=transport, base_url="http://test") as ac:
-        yield ac
+def client(app):
+    from fastapi.testclient import TestClient
+    return TestClient(app)
 
 
 class TestOIDCRealm:
