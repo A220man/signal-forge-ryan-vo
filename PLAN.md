@@ -83,7 +83,7 @@ Tests: `frontend/src/components/VoicePanel.test.tsx`
 
 ### auth-oidc — OIDC authentication with Keycloak
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Keycloak realm configuration included
