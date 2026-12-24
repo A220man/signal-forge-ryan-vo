@@ -17,7 +17,7 @@ from app.models.schemas import (
 class ProviderConfigRequest(BaseModel):
     """Request to configure a voice provider at runtime."""
     name: str
-    provider_type: str  # openai, gemini, mock
+    provider_type: str  # openai, openai-compatible, gemini, mock
     api_key: str
     base_url: Optional[str] = None
     model: Optional[str] = None
