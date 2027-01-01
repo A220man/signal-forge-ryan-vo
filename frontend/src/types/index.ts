@@ -35,6 +35,16 @@ export interface CameraFeed {
   attribution?: string
 }
 
+export interface RadioStation {
+  id: string
+  name: string
+  freq: string
+  lat: number
+  lng: number
+  city?: string
+  country?: string
+  signal_strength?: number
+}
 export interface CameraFeedResponse {
   cameras: CameraFeed[]
   timestamp: string

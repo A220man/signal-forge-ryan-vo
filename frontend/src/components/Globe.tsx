@@ -1,6 +1,6 @@
 import { useRef, useEffect, useCallback, useState, useImperativeHandle, forwardRef } from 'react'
 import Globe from 'globe.gl'
-import type { CameraFeed, CameraState, SavedLocation } from '@/types'
+import type { CameraFeed, CameraState, SavedLocation, RadioStation } from '@/types'
 
 type GlobeInstance = InstanceType<typeof Globe>
 
@@ -19,6 +19,8 @@ export interface GlobeRef {
   addCameraMarker: (camera: CameraFeed) => void
   clearCameraMarkers: () => void
   setSelectedCamera: (camera: CameraFeed | null) => void
+  addRadioMarker: (station: RadioStation) => void
+  clearRadioMarkers: () => void
 }
 
 export const GlobeComponent = forwardRef<GlobeRef, { className?: string }>(({ className }, ref) => {
@@ -121,6 +123,20 @@ export const GlobeComponent = forwardRef<GlobeRef, { className?: string }>(({ cl
   const clearCameraMarkers = useCallback(() => {
     if (!globeRef.current) return
     cameraMarkersRef.current.clear()
+    globeRef.current.pointsData([])
+  }, [])
+
+  const addRadioMarker = useCallback((station: RadioStation) => {
+    if (!globeRef.current) return
+    globeRef.current
+      .pointsData([{ lat: station.lat, lng: station.lng, color: '#ff0000', size: 0.3 }])
+      .pointAltitude(0.01)
+      .pointColor('color')
+      .pointRadius('size')
+  }, [])
+
+  const clearRadioMarkers = useCallback(() => {
+    if (!globeRef.current) return
     globeRef.current.pointsData([])
   }, [])
 
